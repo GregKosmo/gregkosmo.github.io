@@ -93,25 +93,36 @@ var storeValue = function(key, value) {
     }
 }
 
-var switchTheme = function(option) {
-    var head = document.querySelector('#head');
+var applyTheme = function(theme) {
+    var stylesheet = document.querySelector('#stylesheet');
+    var href = theme === 'dark' ? 'main-dark.css?ver=2' : 'main-light.css?ver=2';
 
-    var newStyle = document.createElement('link');
-    newStyle.setAttribute('rel', 'stylesheet');
-    newStyle.setAttribute('id', 'stylesheet');
-    newStyle.setAttribute('type', 'text/css');
-    newStyle.setAttribute('href', option === 'dark' ? 'main-dark.css' : 'main-light.css');
+    if(stylesheet.getAttribute('href') !== href) {
+        stylesheet.setAttribute('href', href);
+    }
 
-    var oldStyle = document.querySelector('#stylesheet');
-
-    if(newStyle.getAttribute('href') !== oldStyle.getAttribute('href')) {
-        head.replaceChild(newStyle, oldStyle);
-        storeValue('theme', option)
+    // The button names the theme you would switch to
+    var toggle = document.querySelector('#theme-toggle');
+    if(!isEmpty(toggle)) {
+        toggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
     }
 }
 
-window.onload = function() {
-    if(!isEmpty(getValue('theme'))) {
-        switchTheme(getValue('theme'));
-    }
+// Storage can be blocked, in which case the choice just isn't remembered
+var savedTheme = function() {
+    try { return getValue('theme'); } catch(e) { return null; }
 }
+
+var currentTheme = savedTheme() || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+var toggleTheme = function() {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(currentTheme);
+    try { storeValue('theme', currentTheme); } catch(e) { /* not saved */ }
+}
+
+// Runs from the head, so a dark page never flashes light
+applyTheme(currentTheme);
+document.addEventListener('DOMContentLoaded', function() {
+    applyTheme(currentTheme);
+});
