@@ -345,10 +345,79 @@ textarea:focus-visible {
     }
 }
 
-/* Articles: a title, an intro, then dated entries made of text and figures.
+/* Articles: magazine feel, any topic. Serif text, plain headline, thin rules.
    Photos are run through vintage_scan.py (scripts/scan-photos.sh). */
-.article .intro {
+.article {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.article h1,
+.article h2,
+.article .kicker,
+.article .byline,
+.article figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.article .kicker,
+.article .byline,
+.article h2,
+.article time {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.article .kicker {
+    margin: 24px 0 0;
+}
+
+.article h1 {
+    margin: 4px 0 8px;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.article .intro {
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.article .byline {
+    max-width: none;
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: 3px double currentColor;
+    opacity: 0.75;
+}
+
+.article p,
+.article blockquote {
+    max-width: 40rem;
+}
+
+.article .lead::first-letter {
+    float: left;
+    margin: 4px 8px 0 0;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    font-weight: bold;
+}
+
+.article blockquote {
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.4;
 }
 
 .entry {
@@ -356,17 +425,21 @@ textarea:focus-visible {
 }
 
 .entry h2 {
-    margin-bottom: 0;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid currentColor;
 }
 
 .entry time {
     display: block;
     margin-bottom: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: normal;
     opacity: 0.75;
 }
 
 .entry figure {
-    margin: 16px 0;
+    margin: 20px 0;
 }
 
 .entry figure img {
@@ -377,6 +450,6 @@ textarea:focus-visible {
 
 .entry figcaption {
     margin-top: 6px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     opacity: 0.75;
 }
