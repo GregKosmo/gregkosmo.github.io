@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+
+<head id="head">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#faf7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1c1c" media="(prefers-color-scheme: dark)" />
+    <meta name="Description" content="Resume of Gregory Kosmacek, senior software engineer." />
+    <!-- The title becomes the default file name when saving as PDF -->
+    <title>Gregory Kosmacek - Resume</title>
+
+    <link rel="stylesheet" type="text/css" href="main-unthemed.css?ver=8">
+    <link id="stylesheet" rel="stylesheet" type="text/css" media="screen" href="main-light.css?ver=3">
+    <script src="main.js?ver=5"></script>
+    <link rel="manifest" href="manifest.json?ver=1">
+    <link rel="icon" type="image/x-icon" href="./assets/images/logo_lg.png?ver=1">
+    <link rel="apple-touch-icon" sizes="640x400" href="./assets/images/logo_lg.png?ver=1">
+    <link rel="icon" type="image/png" sizes="640x400" href="./assets/images/logo_lg.png?ver=1">
+
+    <noscript>
+        <style type="text/css">
+            .javascript-needed {
+                display: none;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <header class="top-bar">
+        <a href="/">Home</a>
+        <button id="theme-toggle" class="javascript-needed" type="button" onclick="toggleTheme()">Dark</button>
+    </header>
+
+    <div class="main">
+        <div class="no-print margin-bottom-medium">
+            <button class="javascript-needed" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+
+        <article class="resume">
+            <header class="centered">
+                <h1>Gregory Kosmacek</h1>
+                <a href="mailto:gkosmacek@gmail.com">gkosmacek@gmail.com</a> -
+                <a target="_blank" rel="noopener noreferrer"
+                    href="https://www.linkedin.com/in/gregory-kosmacek/">LinkedIn</a> -
+                <a target="_blank" rel="noopener noreferrer" href="https://github.com/GregKosmo">GitHub</a>
+            </header>
+
+            <section>
+                <h2>Summary</h2>
+                <p>
+                    Senior software engineer with 9+ years of experience designing and building cloud-native,
+                    event-based enterprise web applications. Proven record delivering large-scale performance
+                    improvements, reshaping workflows through internal tooling, leading technical initiatives, and
+                    building AI-centric applications.
+                </p>
+            </section>
+
+            <section>
+                <h2>Skills</h2>
+                <dl>
+                    <dt>Cloud &amp; Platform</dt>
+                    <dd>AWS, Docker, GitHub Actions</dd>
+                    <dt>Backend</dt>
+                    <dd>Node.js, TypeScript, Python, SQL/NoSQL</dd>
+                    <dt>Frontend</dt>
+                    <dd>Angular, Vue, React</dd>
+                    <dt>Testing &amp; Observability</dt>
+                    <dd>Jest, Pytest, Datadog, MLflow</dd>
+                    <dt>Leadership</dt>
+                    <dd>Tech Lead, Interviewing, Mentoring, Security Champion</dd>
+                </dl>
+            </section>
+
+            <section>
+                <h2>Experience</h2>
+
+                <div class="job">
+                    <h3>Full-Stack Developer</h3>
+                    <div class="job-meta">Nelnet, October 2021 - Present</div>
+                    <ul>
+                        <li>Implement an automated LLM test suite for AI products using MLflow and Pytest as part of
+                            the data science team</li>
+                        <li>Architect LLM resource migration and model evaluation from Azure to AWS Bedrock</li>
+                        <li>Design and implement event-driven microservices supporting a large-scale SaaS loan
+                            origination and servicing platform supporting enterprise customers</li>
+                        <li>Research, architect, and implement a 20x performance improvement in a batch process to
+                            support system scaling goals</li>
+                        <li>Reduce local development environment spin-up time from 20 minutes to 1 minute by
+                            leveraging efficiencies in Docker Compose definition and management</li>
+                        <li>Build internal Nuxt.js platform to automate production loan issue research, replacing
+                            hundreds of ad hoc SQL queries with a single interface which detects issues and reports
+                            them to developers</li>
+                        <li>Decrease organization-wide on-call burden by automating laborious manual SQS DLQ triage
+                            process with a one-minute script</li>
+                        <li>Drive adoption of platform tooling via org-wide presentations and engagements with
+                            platform teams and senior management. Along with eventual contributions from others,
+                            helped to reduce non-feature related tasks from ~60% of developer time to ~20%</li>
+                        <li>Assume tech lead responsibilities for the team, interview and mentor new developers, and
+                            work with product team to estimate and architect upcoming work</li>
+                        <li>Reduce production outdated Node.js runtimes from 33 to zero by serving as liaison between
+                            security and product/development teams as Security Champion</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <h3>Web Developer</h3>
+                    <div class="job-meta">FEDITC, March 2021 - October 2021</div>
+                    <ul>
+                        <li>Owned development of a Nuxt.js interface for a third-party NGA app store, IGAPP</li>
+                        <li>Enhanced an API which interacts with a MySQL database and AWS resources through the AWS
+                            SDK</li>
+                        <li>Implemented multi-factor authentication using Keycloak</li>
+                        <li>Created Docker images and Docker Compose files for use in GitLab CI/CD deployments and
+                            local development</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <h3>Programmer/Analyst 2</h3>
+                    <div class="job-meta">Duncan Aviation, June 2017 - March 2021</div>
+                    <ul>
+                        <li>Developed a suite of private aircraft project management tools, including client-facing
+                            web interfaces and internal Java applications</li>
+                        <li>Aided in a technology stack migration from Java and JSF to Node.js and Angular</li>
+                        <li>Assumed project management responsibilities on multiple projects; managed developers,
+                            gathered requirements, proposed solutions, developed training plans, and coordinated
+                            release of finished products</li>
+                        <li>Created and maintained a user interface design system using Adobe XD and SASS</li>
+                    </ul>
+                </div>
+            </section>
+        </article>
+    </div>
+
+    <footer>
+        <div class="centered">
+            <p>Gregory Kosmacek &copy; 1997. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

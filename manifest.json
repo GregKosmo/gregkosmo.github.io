@@ -1,7 +1,7 @@
 {
     "short_name": "GregKosmo",
     "name": "Gregory Kosmacek",
-    "background_color": "#2F2009",
+    "background_color": "#faf7f7",
     "icons": [
         {
             "src": "assets/images/logo_lg.png",
@@ -10,6 +10,6 @@
         }
     ],
     "start_url": "index.html",
-    "theme_color": "#2F2009",
+    "theme_color": "#faf7f7",
     "display": "fullscreen"
 }

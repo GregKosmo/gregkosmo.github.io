@@ -95,7 +95,7 @@ var storeValue = function(key, value) {
 
 var applyTheme = function(theme) {
     var stylesheet = document.querySelector('#stylesheet');
-    var href = theme === 'dark' ? 'main-dark.css?ver=2' : 'main-light.css?ver=2';
+    var href = theme === 'dark' ? 'main-dark.css?ver=3' : 'main-light.css?ver=3';
 
     if(stylesheet.getAttribute('href') !== href) {
         stylesheet.setAttribute('href', href);

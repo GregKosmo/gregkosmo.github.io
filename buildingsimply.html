@@ -6,13 +6,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="theme-color" content="#2F2009" />
+    <meta name="theme-color" content="#faf7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1c1c" media="(prefers-color-scheme: dark)" />
     <meta name="Description" content="Personal website and portfolio of Gregory Kosmacek." />
     <title>Building Simply</title>
 
-    <link rel="stylesheet" type="text/css" media="screen" href="main-unthemed.css?ver=6">
-    <link id="stylesheet" rel="stylesheet" type="text/css" media="screen" href="main-light.css?ver=2">
-    <script src="main.js?ver=4"></script>
+    <link rel="stylesheet" type="text/css" media="screen" href="main-unthemed.css?ver=8">
+    <link id="stylesheet" rel="stylesheet" type="text/css" media="screen" href="main-light.css?ver=3">
+    <script src="main.js?ver=5"></script>
     <link rel="manifest" href="manifest.json?ver=1">
     </link>
     <link rel="icon" type="image/x-icon" href="./assets/images/logo_lg.png?ver=1">
@@ -54,14 +55,38 @@
         <button id="theme-toggle" class="javascript-needed" type="button" onclick="toggleTheme()">Dark</button>
     </header>
     <div class="main">
+        <h1>Building Simply</h1>
+        <p>
+            This site is hand-written HTML and CSS with a few dozen lines of JavaScript. There is no framework, no
+            build step, and no tracking. It is plain on purpose.
+        </p>
+
+        <h2>Why</h2>
+        <ul>
+            <li><b>It loads instantly.</b> There is almost nothing to download.</li>
+            <li><b>It will keep working.</b> A page written in plain HTML today should still open in twenty years.
+                Framework versions come and go.</li>
+            <li><b>It is easy to change.</b> Every file is small enough to read in one sitting, so adding a page
+                takes minutes.</li>
+        </ul>
+
+        <h2>What is still here</h2>
+        <ul>
+            <li>Light and dark themes that follow your system setting, with a toggle that remembers your choice.</li>
+            <li>A printable <a href="resume.html">resume</a> that can be saved as a PDF straight from your browser.</li>
+            <li>An installable app manifest, because a plain site can still be a PWA.</li>
+        </ul>
+
+        <p>
+            The 1997 copyright is a joke. The site is simple, but it is not that old.
+        </p>
     </div>
-</body>
 
 <footer>
     <div class="centered">
-        <p>Gregory Kosmacek &copy; 1997. All rights reserved. <a href="buildingsimply.html">Why does your website look
-                like this?</a></p>
+        <p>Gregory Kosmacek &copy; 1997. All rights reserved.</p>
     </div>
 </footer>
+</body>
 
 </html>

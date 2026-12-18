@@ -155,3 +155,12 @@ textarea:focus {
 .text-black {
     color: rgb(250, 247, 247);
 }
+
+a {
+    color: rgb(110, 175, 255);
+}
+
+a:hover,
+a:focus {
+    color: rgb(250, 247, 247);
+}
