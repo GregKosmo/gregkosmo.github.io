@@ -21,7 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES = ROOT / "articles"
-SIZES = "(min-width: 900px) 900px, 100vw"
+SIZES = "(min-width: 640px) 640px, 100vw"   # figures are as wide as the text column (40rem)
 
 TEMPLATE = """<!DOCTYPE html>
 <!-- Generated from articles/@@SLUG@@.md by scripts/build_articles.py. Edit the Markdown, not this file. -->

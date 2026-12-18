@@ -1,0 +1,17 @@
+{
+    "id": "/admin.html",
+    "name": "Article admin",
+    "short_name": "Admin",
+    "start_url": "/admin.html",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#faf7f7",
+    "theme_color": "#faf7f7",
+    "icons": [
+        {
+            "src": "assets/images/logo_lg.png",
+            "type": "image/png",
+            "sizes": "640x640"
+        }
+    ]
+}

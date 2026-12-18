@@ -439,6 +439,7 @@ textarea:focus-visible {
 }
 
 .entry figure {
+    max-width: 40rem;   /* same width as the text column */
     margin: 20px 0;
 }
 

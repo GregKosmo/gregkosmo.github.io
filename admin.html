@@ -18,7 +18,11 @@
     <link id="stylesheet" rel="stylesheet" type="text/css" media="screen" href="main-light.css">
     <link rel="stylesheet" type="text/css" media="screen" href="admin.css">
     <script src="main.js"></script>
-    <link rel="manifest" href="manifest.json?ver=1">
+    <!-- Its own manifest, so adding this page to the Home Screen opens the admin page, not the home page -->
+    <link rel="manifest" href="admin.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/images/logo_lg.png?ver=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Admin">
     <link rel="icon" type="image/png" sizes="640x400" href="./assets/images/logo_lg.png?ver=1">
 </head>
 
