@@ -344,3 +344,39 @@ textarea:focus-visible {
         margin-top: 0;
     }
 }
+
+/* Articles: a title, an intro, then dated entries made of text and figures.
+   Photos are run through vintage_scan.py (scripts/scan-photos.sh). */
+.article .intro {
+    font-size: 1.1rem;
+}
+
+.entry {
+    margin-top: 32px;
+}
+
+.entry h2 {
+    margin-bottom: 0;
+}
+
+.entry time {
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.75;
+}
+
+.entry figure {
+    margin: 16px 0;
+}
+
+.entry figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.entry figcaption {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
