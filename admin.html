@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+
+<head id="head">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Private tool: keep it out of search results, and only let this page's own script talk to GitHub. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://api.github.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+
+    <meta name="theme-color" content="#faf7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1c1c" media="(prefers-color-scheme: dark)" />
+    <title>Admin</title>
+
+    <link rel="stylesheet" type="text/css" media="screen" href="main-unthemed.css">
+    <link id="stylesheet" rel="stylesheet" type="text/css" media="screen" href="main-light.css">
+    <link rel="stylesheet" type="text/css" media="screen" href="admin.css">
+    <script src="main.js"></script>
+    <link rel="manifest" href="manifest.json?ver=1">
+    <link rel="icon" type="image/png" sizes="640x400" href="./assets/images/logo_lg.png?ver=1">
+</head>
+
+<body>
+    <header class="top-bar">
+        <a href="/">Home</a>
+        <button id="theme-toggle" type="button">Dark</button>
+    </header>
+
+    <div class="main admin" id="app">
+        <noscript>This page needs JavaScript.</noscript>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

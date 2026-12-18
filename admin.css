@@ -1,0 +1,104 @@
+/* Phone-first styles for admin.html */
+.admin h1 {
+    margin-bottom: 4px;
+}
+
+.admin label {
+    display: block;
+    margin: 14px 0 4px;
+    font-weight: bold;
+}
+
+.admin .hint {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+.admin input[type="text"],
+.admin input[type="password"],
+.admin textarea {
+    display: block;
+    width: 100%;
+    margin: 0;
+    height: 44px;
+}
+
+.admin textarea {
+    height: auto;
+    min-height: 45vh;
+    line-height: 1.45;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.admin button {
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+}
+
+.admin .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.admin .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid currentColor;
+}
+
+.admin .photo {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 10px 0;
+}
+
+.admin .photo img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex: none;
+}
+
+.admin .photo .fields {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin .photo input[type="text"] {
+    margin-bottom: 4px;
+}
+
+.admin .photo .tag {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.admin .status {
+    margin: 12px 0;
+    padding: 10px;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+}
+
+.admin .status.error {
+    border-style: dashed;
+}
+
+.admin .status:empty {
+    display: none;
+}
+
+.admin .small {
+    font-size: 0.9rem;
+}

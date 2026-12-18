@@ -35,6 +35,29 @@ Text for this entry. **Bold**, *italics*, [links](https://example.com), lists.
 - A photo is `![alt](name.jpg "caption")` on a line by itself. The name must match
   the photo's original file name. Alt text is required.
 
+## Writing from a phone: admin.html
+
+`https://gregorykosmacek.com/admin.html` (not linked from anywhere) is a phone-friendly
+editor. It writes straight to this repo through the GitHub API, so it only works with a token.
+
+One-time setup, on the phone:
+
+1. Open <https://github.com/settings/personal-access-tokens/new> and create a
+   fine-grained token. Repository access: only this repo. Permissions: **Contents:
+   Read and write**, and optionally **Actions: Read-only** (lets the page show build
+   progress). Set an expiry date.
+2. Open the admin page, paste the token, tap Sign in. It stays in that browser only.
+   Adding the site to your Home Screen stops Safari from clearing it after a week of
+   not visiting.
+
+Then: pick an article (or New article), write, tap **Add photos** (they are shrunk to
+2000px on the phone first), give each photo alt text and tap **Insert**, then **Save**.
+Saving makes one commit with the text and the new photos; the Action does the rest.
+Unsaved text is kept in the browser if the tab reloads.
+
+Not in the admin page: deleting or renaming articles (do that in git), and changing
+an article's file name after it is created.
+
 ## Photos
 
 Photos go through `scripts/vintage_scan.py`, which writes two sizes
