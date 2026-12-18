@@ -1,0 +1,59 @@
+# Builds the article pages whenever articles or new photos are pushed.
+#
+#  - inbox/<slug>/*.jpg   new photos: scanned into assets/articles/<slug>/, then removed from inbox
+#  - articles/*.md        turned into the HTML pages (see articles/README.md)
+#
+# The results are committed back, so the published site is plain static files.
+name: Build articles
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "articles/**"
+      - "inbox/**"
+      - "scripts/build_articles.py"
+      - "main-unthemed.css"
+      - "main-light.css"
+      - "main.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-articles
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan new photos
+        run: |
+          shopt -s nullglob
+          for dir in inbox/*/; do
+            slug="$(basename "$dir")"
+            FORCE=1 PHOTO_SRC="$dir" scripts/scan-photos.sh "$slug"
+            find "$dir" -type f -delete
+          done
+
+      - name: Build article pages
+        run: scripts/build-articles.sh
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Build articles"
+            git push
+          fi
