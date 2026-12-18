@@ -21,7 +21,13 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES = ROOT / "articles"
-SIZES = "(min-width: 640px) 640px, 100vw"   # figures are as wide as the text column (40rem)
+# What width a photo is shown at, so the browser can pick the 800px or 1600px scan.
+# Keep in step with .article (44rem = 704px) and .fig-left/.fig-right (46%) in main-unthemed.css.
+SIZES = {
+    "wide": "(min-width: 704px) 704px, 100vw",
+    "side": "(min-width: 600px) 324px, 100vw",
+}
+LAYOUTS = {"left", "right", "wide", "full"}
 
 TEMPLATE = """<!DOCTYPE html>
 <!-- Generated from articles/@@SLUG@@.md by scripts/build_articles.py. Edit the Markdown, not this file. -->
@@ -129,7 +135,7 @@ DATE_LINE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 IMAGE_LINE = re.compile(r'^!\[(.*?)\]\(\s*(\S+?)(?:\s+"(.*)")?\s*\)\s*$')
 
 
-def figure(slug, alt, name, caption, problems):
+def figure(slug, alt, name, caption, problems, layout):
     stem = Path(name).stem
     base = ROOT / "assets" / "articles" / slug
     big, small = base / f"{stem}.webp", base / f"{stem}-800.webp"
@@ -141,9 +147,10 @@ def figure(slug, alt, name, caption, problems):
     with Image.open(big) as im:
         w, h = im.size
     src = f"assets/articles/{slug}/{stem}"
+    side = layout in ("left", "right")
     out = [
-        "<figure>",
-        f'    <img src="{src}.webp" srcset="{src}-800.webp 800w, {src}.webp 1600w" sizes="{SIZES}"',
+        f'<figure class="fig-{layout}">' if side else "<figure>",
+        f'    <img src="{src}.webp" srcset="{src}-800.webp 800w, {src}.webp 1600w" sizes="{SIZES["side" if side else "wide"]}"',
         f'        width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt, quote=True)}" />',
     ]
     if caption:
@@ -152,8 +159,10 @@ def figure(slug, alt, name, caption, problems):
     return "\n".join(out)
 
 
-def render_section(slug, md_text, problems):
-    """Markdown for one entry -> HTML. Figures are written as ![alt](photo.jpg "caption")."""
+def render_section(slug, md_text, problems, state):
+    """Markdown for one entry -> HTML. Figures are written as ![alt](photo.jpg "caption"),
+    optionally ![alt](photo.jpg#left), #right or #wide. Without one, photos alternate
+    right, left, right... down the article (state["next"] remembers where we are)."""
     blocks = []
     buf = []
 
@@ -166,7 +175,16 @@ def render_section(slug, md_text, problems):
         m = IMAGE_LINE.match(line.strip())
         if m:
             flush()
-            blocks.append(("html", figure(slug, m.group(1), m.group(2), m.group(3), problems)))
+            name, _, layout = m.group(2).partition("#")
+            if layout == "full":
+                layout = "wide"
+            if layout and layout not in LAYOUTS:
+                problems.append(f"{name}: unknown layout #{layout} (use #left, #right or #wide)")
+                layout = ""
+            if not layout:
+                layout = state["next"]
+                state["next"] = "left" if layout == "right" else "right"
+            blocks.append(("html", figure(slug, m.group(1), name, m.group(3), problems, layout)))
         else:
             buf.append(line)
     flush()
@@ -193,13 +211,14 @@ def build(path):
         sections.append((chunks[i].strip(), chunks[i + 1]))
 
     rendered = []
+    state = {"next": "right"}
     first_text = True
     for heading, text in sections:
         lines = text.strip("\n").splitlines()
         when = None
         if heading is not None and lines and DATE_LINE.match(lines[0].strip()):
             when = lines.pop(0).strip()
-        inner = render_section(slug, "\n".join(lines), problems)
+        inner = render_section(slug, "\n".join(lines), problems, state)
         # the first paragraph of the article gets a drop cap
         if first_text and inner.startswith("<p>"):
             inner = '<p class="lead">' + inner[3:]

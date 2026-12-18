@@ -34,6 +34,11 @@ Text for this entry. **Bold**, *italics*, [links](https://example.com), lists.
   `2026-12-18` becomes the date.
 - A photo is `![alt](name.jpg "caption")` on a line by itself. The name must match
   the photo's original file name. Alt text is required.
+- Layout: photos alternate right, left, right... with the text flowing around them (on
+  phones they are full width). To choose, add `#left`, `#right` or `#wide` (full column
+  width, text does not wrap) to the name: `![alt](name.jpg#wide "caption")`. The admin
+  page has a Layout menu for each photo. Put a photo right after the paragraph it
+  belongs with: the text beside it is whatever follows.
 
 ## Writing from a phone: admin.html
 

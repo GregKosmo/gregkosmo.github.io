@@ -348,6 +348,8 @@ textarea:focus-visible {
 /* Articles: magazine feel, any topic. Serif text, plain headline, thin rules.
    Photos are run through vintage_scan.py (scripts/scan-photos.sh). */
 .article {
+    max-width: 44rem;   /* one reading column, centred */
+    margin: 0 auto;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.1rem;
     line-height: 1.6;
@@ -390,16 +392,10 @@ textarea:focus-visible {
 }
 
 .article .byline {
-    max-width: none;
     margin: 0;
     padding-bottom: 16px;
     border-bottom: 3px double currentColor;
     opacity: 0.75;
-}
-
-.article p,
-.article blockquote {
-    max-width: 40rem;
 }
 
 .article .lead::first-letter {
@@ -438,9 +434,34 @@ textarea:focus-visible {
     opacity: 0.75;
 }
 
+/* Each entry contains its own floats, so the next heading never wraps beside a photo */
+.entry {
+    display: flow-root;
+}
+
+/* Photos: full column by default (and on phones). On wider screens, left/right photos
+   sit beside the text and the text flows around them, like a magazine. */
 .entry figure {
-    max-width: 40rem;   /* same width as the text column */
     margin: 20px 0;
+}
+
+@media (min-width: 600px) {
+    .entry figure.fig-left,
+    .entry figure.fig-right {
+        width: 46%;
+        margin-top: 4px;
+        margin-bottom: 12px;
+    }
+
+    .entry figure.fig-right {
+        float: right;
+        margin-left: 20px;
+    }
+
+    .entry figure.fig-left {
+        float: left;
+        margin-right: 20px;
+    }
 }
 
 .entry figure img {

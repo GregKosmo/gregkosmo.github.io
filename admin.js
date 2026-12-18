@@ -146,7 +146,7 @@
         var out = [];
         var m;
         IMAGE_LINE.lastIndex = 0;
-        while ((m = IMAGE_LINE.exec(body))) out.push({ stem: m[2].replace(/\.[^./]+$/, ''), alt: m[1] });
+        while ((m = IMAGE_LINE.exec(body))) out.push({ stem: m[2].split('#')[0].replace(/\.[^./]+$/, ''), alt: m[1] });
         return out;
     }
 
@@ -280,7 +280,7 @@
     function startEditor(s) {
         session = s;
         s.photos = s.stems.map(function (stem) {
-            return { stem: stem, name: stem + '.jpg', thumb: 'assets/articles/' + s.slug + '/' + stem + '-800.webp', blob: null, alt: '', caption: '' };
+            return { stem: stem, name: stem + '.jpg', thumb: 'assets/articles/' + s.slug + '/' + stem + '-800.webp', blob: null, alt: '', caption: '', layout: '' };
         });
         var draftKey = 'adminDraft:' + (s.slug || '(new)');
 
@@ -326,18 +326,25 @@
                 var cap = h('input', { type: 'text', placeholder: 'Caption (optional)', value: p.caption, autocomplete: 'off' });
                 alt.addEventListener('input', function () { p.alt = alt.value; });
                 cap.addEventListener('input', function () { p.caption = cap.value; });
+                var layout = h('select', { 'aria-label': 'Layout' },
+                    h('option', { value: '' }, 'Layout: automatic'),
+                    h('option', { value: 'left' }, 'Layout: left, text wraps'),
+                    h('option', { value: 'right' }, 'Layout: right, text wraps'),
+                    h('option', { value: 'wide' }, 'Layout: full width'));
+                layout.value = p.layout;
+                layout.addEventListener('change', function () { p.layout = layout.value; });
                 var add = h('button', {
                     type: 'button', onclick: function () {
                         var a = p.alt.replace(/[\[\]\n]/g, ' ').trim();
                         if (!a) { say('Add alt text for the photo first.', true); alt.focus(); return; }
                         var c = p.caption.replace(/["\n]/g, "'").trim();
-                        insert('![' + a + '](' + p.name + (c ? ' "' + c + '"' : '') + ')');
+                        insert('![' + a + '](' + p.name + (p.layout ? '#' + p.layout : '') + (c ? ' "' + c + '"' : '') + ')');
                         say('Inserted ' + p.name + ' into the text.');
                     }
                 }, 'Insert');
                 photoBox.appendChild(h('div', { class: 'photo' },
                     h('img', { src: p.thumb, alt: '' }),
-                    h('div', { class: 'fields' }, alt, cap, h('div', { class: 'actions' }, add,
+                    h('div', { class: 'fields' }, alt, cap, layout, h('div', { class: 'actions' }, add,
                         h('span', { class: 'tag' }, p.blob ? 'New, uploads when you save' : 'Already on the site')))));
             });
         }
@@ -352,7 +359,7 @@
                         var stem = base;
                         var n = 2;
                         while (s.photos.some(function (p) { return p.stem === stem; })) stem = base + '-' + n++;
-                        s.photos.unshift({ stem: stem, name: stem + '.jpg', thumb: URL.createObjectURL(blob), blob: blob, alt: '', caption: '' });
+                        s.photos.unshift({ stem: stem, name: stem + '.jpg', thumb: URL.createObjectURL(blob), blob: blob, alt: '', caption: '', layout: '' });
                     });
                 });
             });
