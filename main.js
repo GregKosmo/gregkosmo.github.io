@@ -95,7 +95,7 @@ var storeValue = function(key, value) {
 
 var applyTheme = function(theme) {
     var stylesheet = document.querySelector('#stylesheet');
-    var href = theme === 'dark' ? 'main-dark.css?ver=3' : 'main-light.css?ver=3';
+    var href = theme === 'dark' ? 'main-dark.css?ver=4' : 'main-light.css?ver=4';
 
     if(stylesheet.getAttribute('href') !== href) {
         stylesheet.setAttribute('href', href);
@@ -125,4 +125,12 @@ var toggleTheme = function() {
 applyTheme(currentTheme);
 document.addEventListener('DOMContentLoaded', function() {
     applyTheme(currentTheme);
+});
+
+// The bar that stops iOS blurring the top of the Home Screen app (see main-unthemed.css)
+document.addEventListener('DOMContentLoaded', function() {
+    var topEdge = document.createElement('div');
+    topEdge.id = 'top-edge';
+    topEdge.setAttribute('aria-hidden', 'true');
+    document.body.prepend(topEdge);
 });

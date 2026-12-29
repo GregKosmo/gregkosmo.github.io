@@ -164,3 +164,7 @@ a:hover,
 a:focus {
     color: rgb(250, 247, 247);
 }
+
+:root {
+    --top-edge: rgb(29, 28, 28);
+}

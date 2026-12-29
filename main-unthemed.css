@@ -475,3 +475,13 @@ textarea:focus-visible {
     font-size: 0.85rem;
     opacity: 0.75;
 }
+
+/* iOS blurs whatever is near the clock in a Home Screen app, unless a solid,
+   full-width bar over 10px tall is pinned to the top. It takes that bar's color. */
+#top-edge { display: none; }
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    #top-edge { display: block; position: fixed; z-index: 2; top: 0; left: 0; right: 0; height: max(11px, env(safe-area-inset-top)); background: var(--top-edge); pointer-events: none; }
+    .top-bar { padding-top: 4px; }
+  }
+}
